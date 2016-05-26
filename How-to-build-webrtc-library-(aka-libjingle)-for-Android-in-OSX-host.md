@@ -67,7 +67,7 @@ $ export PATH=`pwd`/depot_tools:"$PATH"
 $ mkdir webrtc-checkout
 $ cd webrtc-checkout
 $ export GYP_DEFINES="OS=android"
-$ fetch --nohooks webrtc_android   // this is needed only first time to get a new checkout and will take a long (for me it takes around 3-5 hours)
+$ fetch --nohooks webrtc_android
 $ gclient sync    
 ```
 

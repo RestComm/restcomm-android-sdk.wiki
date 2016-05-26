@@ -1,6 +1,6 @@
 Once again I found myself spending a lot of time getting the Webrtc library build to work. Let me record my experience here in hopes of helping the Webrtc community.
 
-Since Android build requires a GNU/Linux host I used Vagrant to make setup as easy and reusable as possible and be able to share the actual repo with ease between host and guest. First off a big thanks to the pristineio folks and their [build scripts](https://github.com/pristineio/webrtc-build-scripts) I've borrowed a lot of know-how from that but I present here a more low-level approach using directly Boogle's toolbox.
+Since Android build requires a GNU/Linux host I used Vagrant to make setup as easy and reusable as possible and be able to share the actual repo with ease between host and guest. First off a big thanks to the pristineio folks and their [build scripts](https://github.com/pristineio/webrtc-build-scripts) I've borrowed a lot of know-how from that but I present here a more low-level approach using directly Google's toolbox.
 
 For reference I'm building revision #12876. Here goes:
 

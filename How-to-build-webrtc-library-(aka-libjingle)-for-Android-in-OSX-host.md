@@ -34,7 +34,7 @@ Vagrant.configure(2) do |config|
     vb.cpus = 2
   end
 
-  config.vm.network "private_network", ip: "192.168.50.5"
+  config.vm.network "private_network", ip: "192.168.2.15"
   config.vm.synced_folder ".", "/vagrant", type: :nfs
 
   # Enable provisioning with a shell script. Additional provisioners such as

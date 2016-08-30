@@ -66,10 +66,12 @@ $ export PATH=`pwd`/depot_tools:"$PATH"
 ```
 $ mkdir webrtc-checkout
 $ cd webrtc-checkout
-$ export GYP_DEFINES="OS=android"
+$ export GYP_DEFINES="OS=android include_tests=0"
 $ fetch --nohooks webrtc_android
 $ gclient sync    
 ```
+
+`fetch` takes into account the GYP_DEFINES, generates a .gclient file and fetches the webrtc sources (without dependencies, which is what --nohooks does if I'm not mistaken) and can only be ran once; the first time. `gclient sync` seems to fetch the chromium sources along with all webrtc/chromium dependencies, which is why it takes so long.
 
 There's a chance that during the sync above a license needs to be accepted by entering input in the command line. If you miss that then the sync will break because license wasn't accepted and hence google play services that are needed weren't installed. If that happens try:
 ```
@@ -78,21 +80,17 @@ $ src/build/android/play_services/update.py download
 And then again:
 ```
 $ gclient sync    
+```
+
+Then you need to download android dependencies:
+```
 $ ./src/chromium/src/build/install-build-deps-android.sh
 ```
 
-Now that everything is synced you can configure GYP so that your ninja files are generated
+Now that everything is synced you can start the build (notice that `gyp` is getting replaced with `gn` at the time of this writting):
 ```
 $ cd src/
-$ . build/android/envsetup.sh
-$ export GYP_GENERATOR_FLAGS="output_dir=out_android_armeabi-v7a"
-$ export GYP_CROSSCOMPILE=1
-$ gclient runhooks   
-```
-
-And finally build:
-```
-$ ninja -C out_android_armeabi-v7a/Debug AppRTCDemo
+$ gn gen out/Default --args='target_os="android" target_cpu="arm"'
 ```
 
 Once the build finishes, the libraries (remember that for Android there are two libraries: the native library `libjingle_peerconnection_so.so` and the java wrapper `libjingle_peerconnection_java.jar` which you both need) should be placed at: 

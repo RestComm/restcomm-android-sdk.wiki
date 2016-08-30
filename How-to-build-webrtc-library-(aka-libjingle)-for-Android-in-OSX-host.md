@@ -94,9 +94,18 @@ $ gn gen out/Default --args='target_os="android" target_cpu="arm"'
 ```
 
 Once the build finishes, the libraries (remember that for Android there are two libraries: the native library `libjingle_peerconnection_so.so` and the java wrapper `libjingle_peerconnection_java.jar` which you both need) should be placed at: 
-* `<build type, i.e. Debug>/lib/libjingle_peerconnection_so.so` which is the DEBUG native build (around ~130 Mb) and `<build type, i.e. Debug>/AppRTCDemo/stripped_libraries/libjingle_peerconnection_so.so` which is the stripped build (around ~6 Mb)
-* `<build type, i.e. Debug>/gen/libjingle_peerconnection_java/libjingle_peerconnection_java.jar`
+* out/Default/lib.unstripped/libjingle_peerconnection_so.so` which is the DEBUG native build (around ~130 Mb) and `out/default/libjingle_peerconnection_so.so` which is the stripped build (around ~6 Mb)
+* out/Default/lib.java/webrtc/api/libjingle_peerconnection_java/libjingle_peerconnection_java.jar`
+
+## How to sync an existing webrtc checkout with latest commit:
+```
+$ cd webrtc-checkout/src
+$ export GYP_DEFINES="OS=android include_tests=0"
+$ gclient sync
+$ gn gen out/Default --args='target_os="android" target_cpu="arm"'
+$ ninja -C out/Default
+```
 
 For a nice description of the build system steps used above you can refer to @agouaillard's post at http://webrtcbydralex.com/index.php/2015/07/18/the-chromium-webrtc-build-system/
 
-Also helpful reference for the build is https://webrtc.org/native-code/android/
+Also, you can find the Android build guide at https://webrtc.org/native-code/android/

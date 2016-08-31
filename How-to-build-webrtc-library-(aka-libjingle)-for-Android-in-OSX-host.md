@@ -71,7 +71,7 @@ $ fetch --nohooks webrtc_android
 $ gclient sync    
 ```
 
-`fetch` takes into account the GYP_DEFINES, generates a .gclient file and fetches the webrtc sources (without dependencies, which is what --nohooks does if I'm not mistaken) and can only be ran once; the first time. `gclient sync` seems to fetch the chromium sources along with all webrtc/chromium dependencies, which is why it takes so long.
+`GYP_DEFINES` define the kind of build, in our case meant for android, also we are including `include_tests=0` to avoid including tests that we don't need and which makes the whole process faster. `fetch` takes into account the GYP_DEFINES, generates a .gclient file and fetches the webrtc sources (without dependencies, which is what --nohooks does if I'm not mistaken) and can only be ran once; the first time. `gclient sync` seems to fetch the chromium sources along with all webrtc/chromium dependencies, which is why it takes so long.
 
 There's a chance that during the sync above a license needs to be accepted by entering input in the command line. If you miss that then the sync will break because license wasn't accepted and hence google play services that are needed weren't installed. If that happens try:
 ```

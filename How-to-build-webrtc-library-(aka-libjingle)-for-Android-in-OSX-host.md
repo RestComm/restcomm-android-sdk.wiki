@@ -82,11 +82,6 @@ And then again:
 $ gclient sync    
 ```
 
-Then you need to download android dependencies:
-```
-$ ./src/chromium/src/build/install-build-deps-android.sh
-```
-
 Now that everything is synced you can start the build (notice that `gyp` is getting replaced with `gn` at the time of this writting):
 ```
 $ cd src/

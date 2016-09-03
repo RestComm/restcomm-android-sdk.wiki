@@ -91,6 +91,7 @@ Now that everything is synced you can start the build (notice that `gyp` is gett
 ```
 $ cd src/
 $ gn gen out/Default --args='target_os="android" target_cpu="arm"'
+$ ninja -C out/Default
 ```
 
 Once the build finishes, the libraries (remember that for Android there are two libraries: the native library `libjingle_peerconnection_so.so` and the java wrapper `libjingle_peerconnection_java.jar` which you both need) should be placed at: 

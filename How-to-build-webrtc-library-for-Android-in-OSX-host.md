@@ -97,6 +97,7 @@ Once the build finishes, the libraries (remember that for Android there are two 
 ```
 $ cd webrtc-checkout/src
 $ export GYP_DEFINES="OS=android include_tests=0"
+$ git pull
 $ gclient sync
 $ gn gen out/Default --args='target_os="android" target_cpu="arm"'
 $ ninja -C out/Default

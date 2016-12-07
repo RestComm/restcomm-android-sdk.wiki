@@ -1,4 +1,6 @@
-### How to collect Android logcat without Android Studio IDE (pretty handy if issues occur very early in App launch and logs aren't transmitted to the Beta Testing Platform)
+### How to collect Android logcat without Android Studio IDE
+
+This is pretty handy if issues occur very early in App launch and logs aren't transmitted to the Beta Testing Platform:
 
 - Install adb (don't connect the android device yet to your workstation):
 ```

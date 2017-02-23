@@ -1,8 +1,6 @@
-Once again I found myself spending a lot of time getting the Webrtc library build to work. Let me record my experience here in hopes of helping the Webrtc community.
+Since Android build requires a GNU/Linux host, but I needed to use my OSX machine, I decided to use Vagrant to make setup as easy and reusable as possible and be able to share the actual repo with ease between host and guest. First off a big thanks to the pristineio folks and their [build scripts](https://github.com/pristineio/webrtc-build-scripts) I've borrowed a lot of know-how from that but I present here a more low-level approach using directly Google's toolbox.
 
-Since Android build requires a GNU/Linux host I used Vagrant to make setup as easy and reusable as possible and be able to share the actual repo with ease between host and guest. First off a big thanks to the pristineio folks and their [build scripts](https://github.com/pristineio/webrtc-build-scripts) I've borrowed a lot of know-how from that but I present here a more low-level approach using directly Google's toolbox.
-
-For reference I'm building revision #13972. Here goes:
+For reference I'm building revision #16765. Here goes:
 
 * Install vagrant to OSX
 * Create a vagrant VM:
@@ -66,12 +64,9 @@ $ export PATH=`pwd`/depot_tools:"$PATH"
 ```
 $ mkdir webrtc-checkout
 $ cd webrtc-checkout
-$ export GYP_DEFINES="OS=android include_tests=0"
 $ fetch --nohooks webrtc_android
 $ gclient sync    
 ```
-
-`GYP_DEFINES` define the kind of build, in our case meant for android, also we are including `include_tests=0` to avoid including tests that we don't need and which makes the whole process faster. `fetch` takes into account the GYP_DEFINES, generates a .gclient file and fetches the webrtc sources (without dependencies, which is what --nohooks does if I'm not mistaken) and can only be ran once; the first time. `gclient sync` seems to fetch the chromium sources along with all webrtc/chromium dependencies, which is why it takes so long.
 
 There's a chance that during the sync above a license needs to be accepted by entering input in the command line. If you miss that then the sync will break because license wasn't accepted and hence google play services that are needed weren't installed. If that happens try:
 ```
@@ -82,27 +77,12 @@ And then again:
 $ gclient sync    
 ```
 
-Now that everything is synced you can start the build (notice that `gyp` is getting replaced with `gn` at the time of this writting):
+Now that all sources and dependencies are downloaded you can: generate ninja files with GN, do the build and create the webrtc library in .aar format all in one step using a pretty nifty script Google folks have developed:
 ```
-$ cd src/
-$ gn gen out/Default --args='target_os="android" target_cpu="arm"'
-$ ninja -C out/Default
-```
-
-Once the build finishes, the libraries (remember that for Android there are two libraries: the native library `libjingle_peerconnection_so.so` and the java wrapper `libjingle_peerconnection_java.jar` which you both need) should be placed at: 
-* out/Default/lib.unstripped/libjingle_peerconnection_so.so` which is the DEBUG native build (around ~130 Mb) and `out/default/libjingle_peerconnection_so.so` which is the stripped build (around ~6 Mb)
-* out/Default/lib.java/webrtc/api/libjingle_peerconnection_java/libjingle_peerconnection_java.jar`
-
-## How to sync an existing webrtc checkout with latest commit:
-```
-$ cd webrtc-checkout/src
-$ export GYP_DEFINES="OS=android include_tests=0"
-$ git pull
-$ gclient sync
-$ gn gen out/Default --args='target_os="android" target_cpu="arm"'
-$ ninja -C out/Default
+$ cd src
+$ tools-webrtc/android/build_aar.py
 ```
 
-For a nice description of the build system steps used above you can refer to @agouaillard's post at http://webrtcbydralex.com/index.php/2015/07/18/the-chromium-webrtc-build-system/
+Once this finishes you will find libwebrtc.aar in the working directory. Notice that by default this .aar contains native libraries both for arm7 and x86, so you should be able to deploy on both device and emulator.
 
-Also, you can find the Android build guide at https://webrtc.org/native-code/android/
+P.S. You can find the official Android build guide at https://webrtc.org/native-code/android/

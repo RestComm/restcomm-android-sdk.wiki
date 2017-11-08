@@ -1,0 +1,1 @@
+No breaking changes from 1.0.0 BETA6 to BETA7

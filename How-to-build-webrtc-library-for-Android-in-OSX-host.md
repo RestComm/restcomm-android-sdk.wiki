@@ -5,6 +5,7 @@ For reference I'm building revision #16765. Here goes:
 * Install vagrant to OSX
 * Create a vagrant VM:
 ```
+# Didn't work on this vm, used "bento/ubuntu-18.04" instead
 $ vagrant init hashicorp/precise64
 ```
 * Edit the Vagrant file. Mine looks like this (notice the important part in the end where the base dependencies are installed; this is executed right after the VM is bootstrapped):
@@ -41,6 +42,14 @@ Vagrant.configure(2) do |config|
    config.vm.provision "shell", inline: <<-SHELL
      sudo apt-get update
      sudo apt-get -y install wget git gnupg flex bison gperf build-essential zip curl subversion pkg-config libglib2.0-dev libgtk2.0-dev libxtst-dev libxss-dev libpci-dev libdbus-1-dev libgconf2-dev libgnome-keyring-dev libnss3-dev
+     # This didn't work for me, the link is not working I used this:
+     # Download the latest script to install the android dependencies for ubuntu
+     # curl https://chromium.googlesource.com/chromium/src/+/master/build/install-build-deps-android.sh?format=TEXT | base64 -d > install-build-deps-android.sh
+     # curl https://chromium.googlesource.com/chromium/src/+/master/build/install-build-deps.sh?format=TEXT | base64 -d > install-build-deps.sh
+     # chmod u+x ./install-build-deps.sh
+     #use bash (not dash which is default) to run the script
+     sudo /bin/bash ./install-build-deps-android.sh
+
      # Download the latest script to install the android dependencies for ubuntu
      curl -o install-build-deps-android.sh https://src.chromium.org/svn/trunk/src/build/install-build-deps-android.sh
      # Use bash (not dash which is default) to run the script
